@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" font-family="Georgia, 'Times New Roman', serif">
+  <rect width="640" height="360" fill="#1d5647"/>
+  <path d="M110 200H540M170 330V36" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+  <!-- y = x² − 6x + 5, 60px per unit across, 28px per unit up, origin (170, 200) -->
+  <path d="M170 60Q350 564 530 60" stroke="#ffe08a" stroke-width="6"/>
+  <path d="M350 200V312" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-dasharray="7 7"/>
+  <g fill="#fff"><circle cx="230" cy="200" r="8"/><circle cx="470" cy="200" r="8"/><circle cx="350" cy="312" r="8"/></g>
+  <g fill="#fff" font-size="26"><text x="240" y="188">1</text><text x="446" y="188">5</text><text x="364" y="334">(3, −4)</text></g>
+  <text x="246" y="80" fill="#ffe08a" font-size="30" font-style="italic">y = x² − 6x + 5</text>
+</svg>

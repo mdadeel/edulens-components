@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 220" fill="none" stroke-linecap="round" font-family="'Hind Siliguri', 'Segoe UI', sans-serif" font-size="18">
+  <path d="M40 40H440V180H40z" fill="#eef4fc"/>
+  <path d="M40 40H440M40 180H440" stroke="#475569" stroke-width="3"/>
+  <path d="M180 176V82" stroke="#1a5bb8" stroke-width="4"/>
+  <path d="m180 70-9 17h18z" fill="#1a5bb8"/>
+  <path d="M180 176H250" stroke="#64748b" stroke-width="4" transform="translate(0 -14)"/>
+  <path d="m264 162-17-9v18z" fill="#64748b"/>
+  <path d="M390 48V172M383 48h14M383 172h14" stroke="#94a3b8" stroke-width="2"/>
+  <g fill="#0f172a"><text x="82" y="112">Boat</text><text x="82" y="134">4 m/s</text><text x="274" y="146">Current</text><text x="274" y="168">3 m/s</text><text x="336" y="104">80 m</text></g>
+</svg>
