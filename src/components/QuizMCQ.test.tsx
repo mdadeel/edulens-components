@@ -67,9 +67,16 @@ test('the result counts first tries, and practice repeats only the missed questi
   await click('Check answer');
   await click('See result');
   expect(screen.getByText('1 of 2')).toBeTruthy();
+  expect(document.activeElement).toBe(screen.getByRole('region', { name: 'Quiz result' }));
 
   await click('Practise 1 question');
   expect(screen.getByText('Question 1 of 1')).toBeTruthy();
+  expect(screen.getByRole('heading', { name: '2 + 2?' })).toBeTruthy();
+});
+
+test('questions that load later replace the empty message', () => {
+  const { rerender } = render(<QuizMCQ questions={[]} />);
+  rerender(<QuizMCQ questions={questions} />);
   expect(screen.getByRole('heading', { name: '2 + 2?' })).toBeTruthy();
 });
 

@@ -9,6 +9,8 @@ interface QuizMCQProps {
   questions: QuizQuestion[];
   /** When given, a student who got stuck can send the question to a tutor. */
   onAskTutor?: (question: QuizQuestion) => void;
+  /** True while the tutor is answering, so a second question cannot get lost. */
+  isTutorBusy?: boolean;
 }
 
 const MAX_TRIES = 2;
@@ -26,9 +28,10 @@ const OUTCOME_TEXT: Record<QuizOutcome, string> = {
   missed: 'Not solved yet',
 };
 
-export function QuizMCQ({ questions, onAskTutor }: QuizMCQProps) {
-  // The questions in this round: all of them, or only the ones being practised again.
-  const [round, setRound] = useState(questions);
+export function QuizMCQ({ questions, onAskTutor, isTutorBusy = false }: QuizMCQProps) {
+  // Only set while practising missed questions. Otherwise the round is whatever the parent passes.
+  const [practice, setPractice] = useState<QuizQuestion[] | null>(null);
+  const round = practice ?? questions;
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [wrongPicks, setWrongPicks] = useState<number[]>([]);
@@ -41,7 +44,7 @@ export function QuizMCQ({ questions, onAskTutor }: QuizMCQProps) {
   // On a phone the feedback can open below the screen, so bring it into view.
   useEffect(() => {
     if (wrongPicks.length > 0 || isRevealed) {
-      feedbackRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      feedbackRef.current?.scrollIntoView({ block: 'nearest' });
     }
   }, [wrongPicks, isRevealed]);
 
@@ -51,8 +54,8 @@ export function QuizMCQ({ questions, onAskTutor }: QuizMCQProps) {
     if (index > 0 && card && card.getBoundingClientRect().top < 0) card.scrollIntoView();
   }, [index]);
 
-  function startRound(nextRound: QuizQuestion[]) {
-    setRound(nextRound);
+  function startRound(nextPractice: QuizQuestion[] | null) {
+    setPractice(nextPractice);
     setIndex(0);
     setSelected(null);
     setWrongPicks([]);
@@ -69,7 +72,7 @@ export function QuizMCQ({ questions, onAskTutor }: QuizMCQProps) {
   // Past the last question there is nothing left to show except the result.
   const question = round[index];
   if (!question) {
-    return <QuizResult round={round} outcomes={outcomes} onStart={startRound} allQuestions={questions} />;
+    return <QuizResult round={round} outcomes={outcomes} onStart={startRound} />;
   }
 
   function finishQuestion(outcome: QuizOutcome) {
@@ -196,7 +199,7 @@ export function QuizMCQ({ questions, onAskTutor }: QuizMCQProps) {
           </Button>
         )}
         {isRevealed && outcome !== 'first-try' && onAskTutor && (
-          <Button variant="secondary" className="max-md:grow" onClick={() => onAskTutor(question)}>
+          <Button variant="secondary" className="max-md:grow" disabled={isTutorBusy} onClick={() => onAskTutor(question)}>
             Ask the tutor why
           </Button>
         )}
@@ -207,17 +210,21 @@ export function QuizMCQ({ questions, onAskTutor }: QuizMCQProps) {
 
 interface QuizResultProps {
   round: QuizQuestion[];
-  allQuestions: QuizQuestion[];
   outcomes: Record<string, QuizOutcome>;
-  onStart: (questions: QuizQuestion[]) => void;
+  /** Practise these questions, or null to start over with all of them. */
+  onStart: (practice: QuizQuestion[] | null) => void;
 }
 
-function QuizResult({ round, allQuestions, outcomes, onStart }: QuizResultProps) {
+function QuizResult({ round, outcomes, onStart }: QuizResultProps) {
+  // The button that was just pressed is gone, so move focus here. Screen readers then read the result.
+  const resultRef = useRef<HTMLElement>(null);
+  useEffect(() => resultRef.current?.focus(), []);
+
   const toPractise = round.filter((question) => outcomes[question.id] !== 'first-try');
   const firstTryCount = round.length - toPractise.length;
 
   return (
-    <section aria-label="Quiz result" className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
+    <section ref={resultRef} tabIndex={-1} aria-label="Quiz result" className="scroll-mt-18 rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
       <p className="text-slate-600">Right first time</p>
       <p className="mt-1 text-5xl font-semibold text-slate-900 tabular-nums">
         {firstTryCount} of {round.length}
@@ -247,7 +254,7 @@ function QuizResult({ round, allQuestions, outcomes, onStart }: QuizResultProps)
         {toPractise.length > 0 && (
           <Button onClick={() => onStart(toPractise)}>Practise {pluralize(toPractise.length, 'question')}</Button>
         )}
-        <Button variant={toPractise.length > 0 ? 'secondary' : 'primary'} onClick={() => onStart(allQuestions)}>
+        <Button variant={toPractise.length > 0 ? 'secondary' : 'primary'} onClick={() => onStart(null)}>
           Start over
         </Button>
       </div>

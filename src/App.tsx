@@ -45,12 +45,12 @@ export default function App() {
 
   // On a phone each tab is its own screen, so it opens at the top. Wider screens are one long page.
   useEffect(() => {
-    if (isPhone()) window.scrollTo(0, 0);
+    if (isPhone()) window.scrollTo({ top: 0, behavior: 'instant' });
   }, [tab]);
 
   function goTo(id: TabId) {
     window.location.hash = id;
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById(id)?.scrollIntoView();
   }
 
   function openCourse(courseId: string) {
@@ -169,7 +169,7 @@ export default function App() {
               message: 'Check your connection and try again.',
             }}
           >
-            <QuizMCQ questions={MOCK_QUIZ_QUESTIONS} onAskTutor={askTutorAbout} />
+            <QuizMCQ questions={MOCK_QUIZ_QUESTIONS} onAskTutor={askTutorAbout} isTutorBusy={chat.status === 'thinking'} />
           </DemoSection>
 
           <DemoSection
