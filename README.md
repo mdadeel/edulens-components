@@ -2,8 +2,6 @@
 
 Four reusable React components for a student who is stuck, on a phone, the night before an exam. Built for the EduLens Frontend Engineer Intern assessment.
 
-**Live demo:** _add the Vercel link here_
-
 ![Desktop view of all four components](docs/screenshots/desktop.png)
 
 On a phone it works like an app, with a tab bar and one screen per tab:
@@ -21,6 +19,8 @@ On a phone it works like an app, with a tab bar and one screen per tab:
 
 ## Setup
 
+Needs Node 22.22.2, 24.15 or newer.
+
 ```bash
 npm install
 npm run dev      # start the demo
@@ -34,7 +34,7 @@ npm run build    # type-check and build
 | :--- | :--- | :--- |
 | `CourseCard` | `course`, `onOpen?` | Exam batch, cover, level, progress and the name of the next lesson. The button reads Start course, Continue or Review. |
 | `ProgressTracker` | `data`, `onContinue?` | A bar split by chapter, the next milestone, and seven days of study against a daily goal. |
-| `QuizMCQ` | `questions`, `onAskTutor?` | Feedback written for each wrong option, one retry, a result list, and practice for missed questions only. |
+| `QuizMCQ` | `questions`, `onAskTutor?`, `isTutorBusy?` | Feedback written for each wrong option, one retry, a result list, and practice for missed questions only. |
 | `AIExplanation` | `topic`, `messages`, `status`, `suggestions?`, `onSend`, `onRetry?` | A chat where each answer comes in standard, simpler and Bangla versions. |
 
 Shared pieces in `src/components/ui`: `Button`, `Skeleton`, `EmptyState`, `ErrorState`.
