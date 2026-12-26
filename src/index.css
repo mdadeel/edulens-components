@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  /* Hind Siliguri covers English and Bangla, so mixed text shares one style. */
+  --font-sans: "Hind Siliguri", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+
+  /* The one accent: pen blue. */
+  --color-pen-50: #eef4fc;
+  --color-pen-100: #d9e6f8;
+  --color-pen-200: #b3cdf0;
+  --color-pen-600: #1a5bb8;
+  --color-pen-700: #154a97;
+  --color-pen-900: #0f2f5f;
+}
+
+/* Sizes the phone layout shares. Below 768px the page behaves like an app with a bottom tab bar. */
+:root {
+  --tab-bar: 0px;
+  --chat-height: 40rem;
+}
+
+@media (width < 48rem) {
+  :root {
+    /* env() is the strip an iPhone keeps for its home bar. */
+    --tab-bar: calc(3.75rem + env(safe-area-inset-bottom));
+    --chat-height: max(26rem, calc(100dvh - 11.5rem - var(--tab-bar)));
+  }
+}
+
+/* Keep the scrollbar's space even on a short page, so the layout never shifts sideways. */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* No double-tap zoom delay and no grey flash: buttons show their own pressed look. */
+a, button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Bold letters are wider. An invisible bold copy keeps that space reserved, so nothing moves. */
+.steady-bold {
+  display: inline-grid;
+}
+.steady-bold::after {
+  content: attr(data-text);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 600;
+}
+
+/* One focus style for every interactive element. */
+:focus-visible {
+  outline: 2px solid var(--color-pen-600);
+  outline-offset: 2px;
+}
+
+@keyframes typing {
+  0%, 60%, 100% { opacity: 0.3; }
+  30% { opacity: 1; }
+}
+
+.typing-dot { animation: typing 1.2s ease-in-out infinite; }
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes grow-x { from { transform: scaleX(0); } }
+@keyframes grow-y { from { transform: scaleY(0); } }
+
+.grow-x { animation: grow-x 0.6s ease-out; transform-origin: left; }
+.grow-y { animation: grow-y 0.5s ease-out; transform-origin: bottom; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
