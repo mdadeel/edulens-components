@@ -1,9 +1,10 @@
 import type { Chapter } from '../types';
 
-/** Turns "8 of 12" into 67. Safe when total is 0 or the numbers are out of range. */
+/** Turns "8 of 12" into 67. Only a finished course reaches 100. */
 export function toPercent(completed: number, total: number): number {
   if (!Number.isFinite(completed) || !Number.isFinite(total) || total <= 0) return 0;
-  return Math.min(100, Math.max(0, Math.round((completed / total) * 100)));
+  if (completed >= total) return 100;
+  return Math.min(99, Math.max(0, Math.round((completed / total) * 100)));
 }
 
 /** Formats minutes for reading: 95 becomes "1h 35m". */

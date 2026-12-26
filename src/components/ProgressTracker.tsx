@@ -81,7 +81,9 @@ export function ProgressTracker({ data, onContinue }: ProgressTrackerProps) {
           <p className="text-slate-900">
             {currentChapter
               ? `${pluralize(currentChapter.totalLessons - currentChapter.completedLessons, 'lesson')} left to finish ${currentChapter.title}`
-              : 'Every chapter is finished.'}
+              : total > 0
+                ? 'Every chapter is finished.'
+                : 'No chapters yet.'}
           </p>
           {currentChapter && onContinue && <Button onClick={onContinue}>Continue</Button>}
         </div>
@@ -129,7 +131,7 @@ export function ProgressTracker({ data, onContinue }: ProgressTrackerProps) {
 
         <p className="mt-auto pt-6 text-slate-900">
           {minutesLeft > 0
-            ? `${minutesLeft} more minutes today reaches your ${dailyGoalMins}-minute goal.`
+            ? `${pluralize(minutesLeft, 'more minute')} today reaches your ${dailyGoalMins}-minute goal.`
             : `You reached your ${dailyGoalMins}-minute goal today.`}
           <span className="block text-sm text-slate-600">Bars show minutes. The dashed line is your goal.</span>
         </p>

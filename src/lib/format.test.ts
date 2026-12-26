@@ -5,6 +5,8 @@ test('toPercent never returns NaN or leaves 0 to 100', () => {
   expect(toPercent(8, 12)).toBe(67);
   expect(toPercent(3, 0)).toBe(0);
   expect(toPercent(15, 12)).toBe(100);
+  expect(toPercent(199, 200)).toBe(99); // not finished yet
+  expect(toPercent(200, 200)).toBe(100);
   expect(toPercent(-2, 12)).toBe(0);
 });
 
