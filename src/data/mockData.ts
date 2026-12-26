@@ -153,7 +153,7 @@ const TUTOR_ANSWERS: Record<string, TutorAnswer> = {
       'You split one slanted walk into two straight ones. That is all resolving a vector is.',
     ],
     bangla: [
-      'দুটি বাঁকা তীর সরাসরি যোগ করা কঠিন, কিন্তু দুটি সংখ্যা যোগ করা সহজ।',
+      'দুটি তির্যক তীর সরাসরি যোগ করা কঠিন, কিন্তু দুটি সংখ্যা যোগ করা সহজ।',
       'তাই প্রতিটি ভেক্টরকে আমরা অনুভূমিক (x) ও উল্লম্ব (y) অংশে ভাগ করি। এরপর সব x অংশ আলাদা এবং সব y অংশ আলাদা যোগ করি।',
       'শেষে পিথাগোরাসের সূত্র দিয়ে দুটি যোগফল মিলিয়ে লব্ধি ভেক্টর পাই।',
     ],
@@ -245,5 +245,6 @@ export const MOCK_CHAT_MESSAGES: ChatMessage[] = [
 /** Stands in for a backend call. Replace the body with fetch() to go live. */
 export async function askMockTutor(question: string): Promise<TutorAnswer> {
   await new Promise((resolve) => setTimeout(resolve, 900));
-  return TUTOR_ANSWERS[question] ?? NOT_PREPARED;
+  // hasOwn, because words like "constructor" exist on every object.
+  return Object.hasOwn(TUTOR_ANSWERS, question) ? TUTOR_ANSWERS[question] : NOT_PREPARED;
 }
