@@ -79,3 +79,16 @@ test('no questions shows a message instead of a blank box', () => {
   render(<QuizMCQ questions={[]} />);
   expect(screen.getByText('No questions yet')).toBeTruthy();
 });
+
+test('two options with the same text are still two separate answers', async () => {
+  const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
+  const sameText: QuizQuestion[] = [{ ...questions[0], options: [{ text: '0', mistake: 'No.' }, { text: '0' }], correctIndex: 1 }];
+  render(<QuizMCQ questions={sameText} />);
+
+  const [first, second] = screen.getAllByRole('button', { name: /0/ });
+  await userEvent.click(second);
+  expect(second.getAttribute('aria-pressed')).toBe('true');
+  expect(first.getAttribute('aria-pressed')).toBe('false');
+  expect(errors.mock.calls.flat().join(' ')).not.toMatch(/same key/);
+  errors.mockRestore();
+});

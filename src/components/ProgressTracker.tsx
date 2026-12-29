@@ -45,9 +45,9 @@ export function ProgressTracker({ data, onContinue }: ProgressTrackerProps) {
           aria-valuemax={100}
           className="mt-4 flex gap-1"
         >
-          {chapters.map((chapter) => (
+          {chapters.map((chapter, i) => (
             <div
-              key={chapter.title}
+              key={i}
               className="h-3 overflow-hidden rounded-sm bg-slate-200"
               style={{ flexGrow: chapter.totalLessons, flexBasis: 0 }}
             >
@@ -60,11 +60,11 @@ export function ProgressTracker({ data, onContinue }: ProgressTrackerProps) {
         </div>
 
         <ol className="mt-4 divide-y divide-slate-100">
-          {chapters.map((chapter) => {
+          {chapters.map((chapter, i) => {
             const isCurrent = chapter === currentChapter;
             return (
               <li
-                key={chapter.title}
+                key={i} // chapter titles are not guaranteed unique
                 aria-current={isCurrent ? 'step' : undefined}
                 className={`flex justify-between gap-4 py-2 ${isCurrent ? 'font-semibold text-slate-900' : 'text-slate-600'}`}
               >

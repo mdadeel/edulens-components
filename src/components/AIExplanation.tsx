@@ -177,8 +177,9 @@ function Answer({ answer }: { answer: TutorAnswer }) {
 
       {/* Plain text only. React escapes it, so an answer can never inject HTML into the page. */}
       <div lang={version === 'bangla' ? 'bn' : 'en'} className="mt-3 space-y-3 leading-relaxed text-slate-900">
-        {answer[version].map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
+        {answer[version].map((paragraph, i) => (
+          // Index, not text: two paragraphs may read the same.
+          <p key={`${version}-${i}`}>{paragraph}</p>
         ))}
       </div>
 
