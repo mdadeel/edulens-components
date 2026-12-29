@@ -1,13 +1,8 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, expect, test, vi } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import type { QuizQuestion } from '../types';
 import { QuizMCQ } from './QuizMCQ';
-
-// jsdom has no layout, so it does not provide scrolling.
-Element.prototype.scrollIntoView = vi.fn();
-
-afterEach(cleanup);
 
 const questions: QuizQuestion[] = [
   {

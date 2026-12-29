@@ -1,13 +1,8 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, expect, test, vi } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import type { ChatMessage } from '../types';
 import { AIExplanation } from './AIExplanation';
-
-// jsdom has no screen size, so act like a laptop.
-window.matchMedia = vi.fn().mockReturnValue({ matches: false });
-
-afterEach(cleanup);
 
 const messages: ChatMessage[] = [
   { id: 'q', role: 'user', text: 'Why?' },
