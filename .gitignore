@@ -20,3 +20,8 @@ Thumbs.db
 
 # Local copy of the first version, not part of the submission
 .backup/
+
+# Test coverage, logs and TypeScript build info
+coverage/
+*.log
+*.tsbuildinfo
