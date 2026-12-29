@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { DemoState } from '../types';
 import { EmptyState } from './ui/EmptyState';
 import { ErrorState } from './ui/ErrorState';
@@ -26,11 +26,16 @@ const STATES: { value: DemoState; label: string }[] = [
 /** Demo page only: shows one component and lets a reviewer switch between its four states. */
 export function DemoSection({ id, isActive, title, description, skeleton, empty, error, children }: DemoSectionProps) {
   const [state, setState] = useState<DemoState>('normal');
+  const reloadTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  // Acts like a real request: loading first, then the content.
+  // Stop a pending reload when the section goes away.
+  useEffect(() => () => clearTimeout(reloadTimer.current), []);
+
+  // Acts like a real request: loading first, then the content. A second press starts the wait again.
   function reload() {
+    clearTimeout(reloadTimer.current);
     setState('loading');
-    setTimeout(() => setState((current) => (current === 'loading' ? 'normal' : current)), 900);
+    reloadTimer.current = setTimeout(() => setState((current) => (current === 'loading' ? 'normal' : current)), 900);
   }
 
   return (

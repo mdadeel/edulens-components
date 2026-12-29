@@ -1,7 +1,7 @@
-import { render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
-import { expect, test } from 'vitest';
+import { afterEach, describe, expect, test, vi } from 'vitest';
 import { DemoSection } from './DemoSection';
 
 /** A child with its own state, like a half-finished quiz. */
@@ -59,4 +59,49 @@ test('switching to Error and back keeps the child state', async () => {
   await pick('Error');
   await pick('Normal');
   expect(screen.getByRole('button', { name: 'Clicked 2' })).toBeTruthy();
+});
+
+describe('reload', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  const press = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
+  const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms));
+
+  test('Try again shows loading, then the content', () => {
+    vi.useFakeTimers();
+    renderSection();
+    press('Error');
+    press('Try again');
+    expect(screen.getByRole('status')).toBeTruthy();
+    wait(900);
+    expect(screen.queryByRole('status')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Clicked 0' })).toBeTruthy();
+  });
+
+  test('a second reload restarts the wait instead of finishing early', () => {
+    vi.useFakeTimers();
+    renderSection();
+    press('Empty');
+    press('Browse chapters');
+    wait(500);
+    press('Empty');
+    press('Browse chapters');
+    expect(vi.getTimerCount()).toBe(1);
+
+    wait(500); // 1000 ms after the first press, but only 500 ms after the second
+    expect(screen.getByRole('status')).toBeTruthy();
+    wait(400);
+    expect(screen.queryByRole('status')).toBeNull();
+  });
+
+  test('no timer is left running after the section is removed', () => {
+    vi.useFakeTimers();
+    const { unmount } = renderSection();
+    press('Error');
+    press('Try again');
+    unmount();
+    expect(vi.getTimerCount()).toBe(0);
+  });
 });
