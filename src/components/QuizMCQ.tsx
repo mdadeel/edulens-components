@@ -150,7 +150,8 @@ export function QuizMCQ({ questions, onAskTutor, isTutorBusy = false }: QuizMCQP
 
           return (
             <button
-              key={option.text}
+              // Index, not text: two options may read the same. The id remounts the buttons per question.
+              key={`${question.id}-${i}`}
               type="button"
               disabled={isRevealed || isWrong}
               aria-pressed={isSelected}

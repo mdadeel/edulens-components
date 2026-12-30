@@ -19,13 +19,15 @@ On a phone it works like an app, with a tab bar and one screen per tab:
 
 ## Setup
 
-Needs Node 22.22.2, 24.15 or newer.
+Needs Node 22.22.2, 24.15 or newer (`nvm use` reads `.nvmrc`).
 
 ```bash
 npm install
-npm run dev      # start the demo
-npm test         # run the tests
-npm run build    # type-check and build
+npm run dev        # start the demo
+npm test           # run the tests
+npm run lint       # ESLint
+npm run typecheck  # TypeScript, no output files
+npm run build      # type-check and build
 ```
 
 ## Components
@@ -45,6 +47,7 @@ Shared pieces in `src/components/ui`: `Button`, `Skeleton`, `EmptyState`, `Error
 src/
 ├── App.tsx                 Demo page. Connects the quiz to the tutor.
 ├── types.ts                The shape of all data
+├── test-setup.ts           Shared test stubs for jsdom (scrolling, screen size)
 ├── data/mockData.ts        Sample data and a stand-in for the tutor API
 ├── lib/
 │   ├── format.ts           Percent, duration and plural helpers
@@ -58,6 +61,23 @@ src/
     ├── DemoSection.tsx     Demo page only: the state switch
     └── ui/
 ```
+
+## Development
+
+| Command | What it does |
+| :--- | :--- |
+| `npm run dev` | Vite dev server with hot reload |
+| `npm test` | Vitest once, in jsdom. `npx vitest` watches instead. |
+| `npm run lint` | ESLint: TypeScript rules and the React Hooks rules |
+| `npm run typecheck` | `tsc --noEmit` over `src` and `vite.config.ts` |
+| `npm run build` | Type check, then a production build in `dist/` |
+| `npm run preview` | Serve the built `dist/` |
+
+Tests sit next to the code they test (`CourseCard.test.tsx` beside `CourseCard.tsx`) and check behaviour a student would notice, not markup. Shared jsdom stubs live in `src/test-setup.ts`.
+
+GitHub Actions runs lint, type check, tests and build on Node 22 and 24 for every push and pull request to `main` (`.github/workflows/ci.yml`). Dependabot proposes dependency updates. See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+
+The project reads no environment variables, so there is no `.env` file to set up.
 
 ## Where the patterns come from
 
@@ -118,4 +138,4 @@ My own additions: a written reason for each wrong option, a limit of two tries, 
 
 ## Built with
 
-React 19, TypeScript, Tailwind CSS 4, Vite, Vitest. I used AI tools while building this.
+React 19, TypeScript, Tailwind CSS 4, Vite, Vitest, ESLint. I used AI tools while building this.

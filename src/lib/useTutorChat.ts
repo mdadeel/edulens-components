@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { ChatMessage, ChatStatus, TutorAnswer } from '../types';
 
 /**
@@ -14,8 +14,12 @@ export function useTutorChat(
 ) {
   const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
   const [status, setStatus] = useState<ChatStatus>('idle');
+  // `status` comes from the last render, so two calls in the same tick (a double tap) would both
+  // see 'idle'. A ref changes at once, so only one request can be in flight.
+  const isAsking = useRef(false);
 
   async function requestAnswer(question: string) {
+    isAsking.current = true;
     setStatus('thinking');
     try {
       const answer = await askTutor(question);
@@ -23,19 +27,21 @@ export function useTutorChat(
       setStatus('idle');
     } catch {
       setStatus('error'); // the student's question stays on screen, so retry can reuse it
+    } finally {
+      isAsking.current = false;
     }
   }
 
   function send(text: string) {
     const question = text.trim();
-    if (question === '' || status === 'thinking') return;
+    if (question === '' || isAsking.current) return;
     setMessages((prev) => [...prev, { id: `message-${prev.length}`, role: 'user', text: question }]);
     void requestAnswer(question);
   }
 
   function retry() {
     const last = messages[messages.length - 1];
-    if (status === 'error' && last?.role === 'user') void requestAnswer(last.text);
+    if (status === 'error' && !isAsking.current && last?.role === 'user') void requestAnswer(last.text);
   }
 
   return { messages, status, send, retry };
